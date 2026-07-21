@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>다음카페 메인 시안 보드 — 1920×1080</title>
+<style>
+
+
+  :root{
+    --ink:#191A20; --ink2:#4E5158; --sub:#9EA2AB; --faint:#F2F3F6;
+    --key:#3355FF; --key-soft:#F0F3FF;
+    --live:#FF3B30;
+    --a-div:#F4F4F6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;background:#EDEFF3;color:var(--ink);padding:30px 20px 80px;line-height:1.45;}
+  .wrap{max-width:1280px;margin:0 auto;}
+  h1{font-size:20px;letter-spacing:-.3px;}
+  .meta{color:#7a7e88;font-size:13px;margin:4px 0 20px;}
+  h2{font-size:15px;margin:26px 0 10px;}
+
+  .diag{background:#fff;border-radius:14px;padding:16px 20px;font-size:13px;margin-bottom:22px;}
+  .diag table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;}
+  .diag th,.diag td{border-bottom:1px solid #eee;padding:7px 10px;text-align:left;}
+  .diag th{font-size:11.5px;color:#888;font-weight:700;background:#fafafa;}
+  .bad{color:#d33;} .good{color:#0a7d4f;font-weight:600;}
+
+  .row{display:flex;gap:34px;flex-wrap:wrap;align-items:flex-start;justify-content:center;}
+  .col{width:346px;}
+  .vlabel{text-align:center;margin-bottom:12px;}
+  .vlabel .vt{font-size:15px;font-weight:800;}
+  .vlabel .vs{font-size:12px;color:#7a7e88;margin-top:2px;}
+
+  .phone{width:346px;border-radius:38px;padding:9px;background:#0e0e10;box-shadow:0 24px 60px rgba(20,24,40,.22);}
+  .screen{position:relative;height:700px;border-radius:30px;overflow:hidden;}
+  .scroll{height:100%;overflow-y:auto;scrollbar-width:none;}
+  .scroll::-webkit-scrollbar{display:none;}
+  .status{display:flex;justify-content:space-between;padding:10px 22px 2px;font-size:10.5px;font-weight:700;}
+
+  /* ============ 시안 A : Editorial Clean ============ */
+  .va .screen{background:#fff;}
+  .va .gnb{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:12px 20px 10px;}
+  .va .logo{font-size:22px;font-weight:900;letter-spacing:-1.2px;}
+  .va .logo i{font-style:normal;color:var(--key);}
+  .va .gicons{display:flex;gap:16px;}
+  .va .gi{width:20px;height:20px;position:relative;opacity:.8;}
+  .gi.search::before{content:"";position:absolute;width:12px;height:12px;border:1.8px solid var(--ink);border-radius:50%;left:1px;top:1px;}
+  .gi.search::after{content:"";position:absolute;width:6px;height:1.8px;background:var(--ink);transform:rotate(45deg);right:1px;bottom:3px;border-radius:2px;}
+  .gi.pen::before{content:"";position:absolute;inset:2px;border:1.8px solid var(--ink);border-radius:5px;}
+  .gi.pen::after{content:"";position:absolute;width:9px;height:1.8px;background:var(--ink);left:5px;top:9px;border-radius:2px;}
+  .gi.bell::before{content:"";position:absolute;inset:2px 4px 5px;border:1.8px solid var(--ink);border-radius:7px 7px 2px 2px;}
+  .gi.bell::after{content:"";position:absolute;width:6px;height:2.5px;background:var(--ink);left:7px;bottom:1px;border-radius:2px;}
+
+  .va .banner{margin:2px 20px 4px;height:76px;border-radius:18px;background:linear-gradient(100deg,#1B1D4D,#3355FF);color:#fff;display:flex;align-items:center;padding:0 20px;position:relative;overflow:hidden;}
+  .va .banner .bt{font-size:14px;font-weight:800;line-height:1.4;letter-spacing:-.2px;}
+  .va .banner .bs{font-size:10px;opacity:.66;margin-top:3px;font-weight:500;}
+  .va .banner .pg{position:absolute;right:14px;bottom:10px;font-size:9px;opacity:.65;background:rgba(255,255,255,.16);border-radius:8px;padding:1px 7px;}
+
+  .va .mycafe{position:sticky;top:47px;z-index:25;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);padding:10px 0 10px 20px;}
+  .va .mc-row{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding-right:20px;}
+  .va .mc-row::-webkit-scrollbar{display:none;}
+  .va .mc{flex-shrink:0;text-align:center;width:48px;}
+  .va .mc .av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;margin:0 auto 5px;position:relative;letter-spacing:-.5px;}
+  .va .mc .av.brd2{border-radius:16px;font-size:11px;}
+  .va .mc .nm{font-size:9.5px;color:var(--ink2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .va .mc .ndot{position:absolute;top:0;right:0;width:9px;height:9px;border-radius:50%;background:var(--live);border:2px solid #fff;}
+  .va .mc .pin{position:absolute;top:-3px;left:-3px;width:16px;height:16px;border-radius:50%;background:var(--ink);color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center;}
+
+  .va .sect{padding:20px 20px 0;}
+  .va .shead{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;}
+  .va .shead h3{font-size:16.5px;font-weight:800;letter-spacing:-.4px;}
+  .va .shead .cap{font-size:10px;color:var(--sub);font-weight:600;}
+  .va .shead .more{margin-left:auto;font-size:11px;color:var(--sub);}
+
+  .va .ticker{height:52px;overflow:hidden;position:relative;border-radius:14px;background:var(--faint);}
+  .va .ticker ul{position:absolute;left:0;right:0;}
+  .va .ticker li{list-style:none;height:26px;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:11.5px;}
+  .va .ticker .rk{font-weight:900;color:var(--key);font-size:10.5px;width:11px;}
+  .va .ticker .tt{font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;letter-spacing:-.2px;}
+  .va .ticker .up{font-size:8.5px;color:var(--live);font-weight:800;}
+
+  .va .deck{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+  .va .deck::-webkit-scrollbar{display:none;}
+  .va .dc{flex-shrink:0;width:124px;}
+  .va .dc .im{height:82px;border-radius:14px;position:relative;overflow:hidden;}
+  .va .dc .ago{position:absolute;left:7px;top:7px;font-size:8px;background:rgba(15,16,20,.6);color:#fff;border-radius:5px;padding:2px 6px;font-weight:700;backdrop-filter:blur(2px);}
+  .va .dc .t{font-size:11px;font-weight:700;line-height:1.4;margin-top:7px;height:30px;overflow:hidden;letter-spacing:-.2px;}
+  .va .dc .c{font-size:9px;color:var(--sub);margin-top:3px;font-weight:600;}
+
+  .va .segs{display:flex;gap:14px;margin-bottom:4px;}
+  .va .seg{font-size:13px;color:var(--sub);font-weight:600;padding-bottom:7px;letter-spacing:-.2px;}
+  .va .seg.on{color:var(--ink);font-weight:800;border-bottom:2px solid var(--ink);}
+
+  .va .favband{margin:12px -20px 0;background:#FAFAFC;padding:12px 20px 14px;}
+  .va .favband .fb-t{font-size:11px;font-weight:800;color:var(--ink2);margin-bottom:8px;letter-spacing:-.2px;}
+  .va .favband .frow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;}
+  .va .favband .frow::-webkit-scrollbar{display:none;}
+  .va .fchip{flex-shrink:0;max-width:200px;background:#fff;border-radius:12px;padding:9px 12px;box-shadow:0 1px 4px rgba(25,26,32,.05);}
+  .va .fchip .fc{font-size:9px;color:var(--sub);font-weight:700;margin-bottom:3px;}
+  .va .fchip .ft{font-size:11.5px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  .va .post{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--a-div);align-items:flex-start;}
+  .va .post .pb{flex:1;min-width:0;}
+  .va .post .pc{font-size:10px;color:var(--sub);font-weight:600;margin-bottom:4px;}
+  .va .post .pt{font-size:14px;font-weight:700;line-height:1.45;letter-spacing:-.3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .va .post .pm{font-size:10.5px;color:var(--sub);margin-top:6px;display:flex;gap:10px;align-items:center;}
+  .va .post .lv{color:var(--live);font-weight:700;display:flex;align-items:center;gap:4px;}
+  .va .post .lv::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--live);animation:blink 1.4s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:.25;}}
+  .va .post .pimg{width:68px;height:68px;border-radius:12px;flex-shrink:0;}
+
+  .va .tabbar{position:absolute;bottom:0;left:0;right:0;z-index:40;display:flex;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:.5px solid #E8E8EC;padding:9px 6px 14px;}
+  .va .tb{flex:1;text-align:center;font-size:8.5px;color:#B9BDC6;font-weight:600;}
+  .va .tb .dot2{width:22px;height:22px;border-radius:8px;background:#E7E9EE;margin:0 auto 3px;}
+  .va .tb.on{color:var(--ink);font-weight:800;}
+  .va .tb.on .dot2{background:var(--ink);}
+
+  /* ============ 시안 B : Visual Card ============ */
+  .vb .screen{background:#F4F5F8;}
+  .vb .gnb{position:sticky;top:0;z-index:30;background:rgba(244,245,248,.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:12px 20px 10px;}
+  .vb .logo{font-size:21px;font-weight:900;letter-spacing:-1px;}
+  .vb .logo i{font-style:normal;background:linear-gradient(90deg,#3355FF,#7C5CFF);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .vb .gicons{display:flex;gap:14px;}
+  .vb .gi2{width:34px;height:34px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(20,24,40,.07);display:flex;align-items:center;justify-content:center;font-size:13px;color:#3a3d46;}
+
+  .vb .banner{margin:4px 16px 6px;height:110px;border-radius:22px;position:relative;overflow:hidden;background:linear-gradient(115deg,#20124d 0%,#3355FF 70%,#7C5CFF 100%);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 22px;}
+  .vb .banner::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.09);right:-40px;top:-50px;}
+  .vb .banner .bt{font-size:16.5px;font-weight:800;line-height:1.35;letter-spacing:-.4px;position:relative;}
+  .vb .banner .bs{font-size:10.5px;opacity:.75;margin-top:5px;position:relative;}
+
+  .vb .mycafe{position:sticky;top:47px;z-index:25;background:rgba(244,245,248,.95);backdrop-filter:blur(10px);padding:8px 0 10px 16px;}
+  .vb .mc-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-right:16px;}
+  .vb .mc-row::-webkit-scrollbar{display:none;}
+  .vb .mcc{flex-shrink:0;display:flex;align-items:center;gap:7px;background:#fff;border-radius:22px;padding:6px 13px 6px 6px;box-shadow:0 1px 5px rgba(20,24,40,.06);}
+  .vb .mcc .av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;position:relative;}
+  .vb .mcc .nm{font-size:11px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;}
+  .vb .mcc .sub2{font-size:9.5px;color:var(--sub);white-space:nowrap;}
+  .vb .mcc.pin2{background:var(--ink);} .vb .mcc.pin2 .nm{color:#fff;} .vb .mcc.pin2 .sub2{color:#a7abb6;}
+  .vb .mcc .ndot{position:absolute;top:-1px;right:-1px;width:8px;height:8px;border-radius:50%;background:var(--live);border:2px solid #fff;}
+
+  .vb .card{background:#fff;border-radius:22px;margin:10px 16px 0;padding:16px 18px;box-shadow:0 2px 10px rgba(20,24,40,.05);}
+  .vb .shead{display:flex;align-items:baseline;gap:8px;margin-bottom:10px;}
+  .vb .shead h3{font-size:15px;font-weight:800;letter-spacing:-.3px;}
+  .vb .shead .cap{font-size:9.5px;color:var(--sub);font-weight:700;}
+  .vb .shead .more{margin-left:auto;font-size:10.5px;color:var(--sub);}
+
+  .vb .ticker{height:50px;overflow:hidden;position:relative;}
+  .vb .ticker ul{position:absolute;left:0;right:0;}
+  .vb .ticker li{list-style:none;height:25px;display:flex;align-items:center;gap:8px;font-size:11.5px;}
+  .vb .ticker .rk{font-weight:900;color:var(--key);font-size:10.5px;width:11px;}
+  .vb .ticker .tt{font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.2px;}
+  .vb .ticker .up{font-size:8.5px;color:var(--live);font-weight:800;}
+
+  .vb .deck{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 2px;}
+  .vb .deck::-webkit-scrollbar{display:none;}
+  .vb .dc{flex-shrink:0;width:132px;border-radius:18px;overflow:hidden;position:relative;height:150px;display:flex;align-items:flex-end;}
+  .vb .dc .grad{position:absolute;inset:0;}
+  .vb .dc .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(12,14,22,.78));}
+  .vb .dc .ago{position:absolute;left:8px;top:8px;font-size:8px;background:rgba(255,255,255,.2);backdrop-filter:blur(4px);color:#fff;border-radius:6px;padding:2px 7px;font-weight:700;}
+  .vb .dc .txt{position:relative;padding:10px 11px;color:#fff;}
+  .vb .dc .t{font-size:11.5px;font-weight:700;line-height:1.35;letter-spacing:-.2px;}
+  .vb .dc .c{font-size:8.5px;opacity:.75;margin-top:3px;font-weight:600;}
+
+  .vb .segs{display:flex;gap:6px;margin-bottom:10px;}
+  .vb .seg{height:30px;border-radius:15px;padding:0 13px;display:flex;align-items:center;font-size:11.5px;color:var(--ink2);background:#F1F2F6;font-weight:600;letter-spacing:-.2px;}
+  .vb .seg.on{background:var(--ink);color:#fff;font-weight:800;}
+
+  .vb .bigpost{border-radius:18px;overflow:hidden;position:relative;height:168px;display:flex;align-items:flex-end;margin-bottom:12px;}
+  .vb .bigpost .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(10,12,20,.82));}
+  .vb .bigpost .txt{position:relative;color:#fff;padding:14px 16px;}
+  .vb .bigpost .bc{font-size:9.5px;opacity:.8;font-weight:700;margin-bottom:4px;}
+  .vb .bigpost .bt2{font-size:14.5px;font-weight:800;line-height:1.4;letter-spacing:-.3px;}
+  .vb .bigpost .bm{font-size:10px;margin-top:6px;display:flex;gap:10px;opacity:.9;}
+  .vb .bigpost .lv{color:#FF8781;font-weight:800;}
+  .vb .post2{display:flex;gap:11px;padding:10px 0;align-items:center;}
+  .vb .post2 .pimg{width:54px;height:54px;border-radius:14px;flex-shrink:0;}
+  .vb .post2 .pb{flex:1;min-width:0;}
+  .vb .post2 .pc{font-size:9.5px;color:var(--sub);font-weight:700;margin-bottom:2px;}
+  .vb .post2 .pt{font-size:12.5px;font-weight:700;line-height:1.4;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .vb .post2 .pm{font-size:9.5px;color:var(--sub);margin-top:3px;}
+  .vb .post2 .lv{color:var(--live);font-weight:700;}
+
+  .vb .tabbar{position:absolute;bottom:10px;left:16px;right:16px;z-index:40;display:flex;background:rgba(20,21,26,.92);backdrop-filter:blur(14px);border-radius:26px;padding:9px 8px;}
+  .vb .tb{flex:1;text-align:center;font-size:8px;color:#8b8f9a;font-weight:600;}
+  .vb .tb .dot2{width:20px;height:20px;border-radius:7px;background:#3a3d46;margin:0 auto 3px;}
+  .vb .tb.on{color:#fff;font-weight:800;}
+  .vb .tb.on .dot2{background:var(--key);}
+
+  /* notes below */
+  .notes{max-width:1000px;margin:26px auto 0;}
+  .n2{background:#fff;border-radius:12px;padding:12px 16px;margin-bottom:8px;font-size:12.5px;}
+  .n2 b{letter-spacing:-.2px;}
+  .n2 .why{color:#7a7e88;margin-top:2px;font-size:12px;}
+
+
+  :root{
+    --ink:#191A20; --ink2:#4E5158; --sub:#9EA2AB; --faint:#F2F3F6;
+    --key:#3355FF; --key2:#7C5CFF; --live:#FF3B30;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;background:#EDEFF3;color:var(--ink);padding:30px 20px 80px;line-height:1.45;}
+  .wrap{max-width:1320px;margin:0 auto;}
+  h1{font-size:20px;letter-spacing:-.3px;}
+  .meta{color:#7a7e88;font-size:13px;margin:4px 0 22px;}
+  .row{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;align-items:flex-start;}
+  .col{width:330px;}
+  .vlabel{text-align:center;margin-bottom:10px;}
+  .vlabel .vt{font-size:14.5px;font-weight:800;}
+  .vlabel .vs{font-size:11.5px;color:#7a7e88;margin-top:2px;line-height:1.5;}
+  .phone{width:330px;border-radius:36px;padding:8px;background:#0e0e10;box-shadow:0 22px 52px rgba(20,24,40,.2);}
+  .screen{position:relative;height:680px;border-radius:29px;overflow:hidden;}
+  .scroll{height:100%;overflow-y:auto;scrollbar-width:none;}
+  .scroll::-webkit-scrollbar{display:none;}
+  .status{display:flex;justify-content:space-between;padding:10px 20px 2px;font-size:10px;font-weight:700;}
+  .mtree{background:#fff;border-radius:12px;padding:12px 15px;font-size:11.5px;margin-top:12px;line-height:1.75;color:#3a3d46;}
+  .mtree b{font-size:12px;color:var(--ink);}
+  .mtree .k{color:var(--key);font-weight:700;}
+  .mtree code{font-family:inherit;background:var(--faint);border-radius:4px;padding:0 5px;font-size:10.5px;color:#555;}
+
+  /* ============ C : Tone-on-tone Light (구조 유지) ============ */
+  .vc .screen{background:#FBFCFF;color:var(--ink);}
+  .vc .gnb{position:sticky;top:0;z-index:30;background:rgba(251,252,255,.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:11px 18px 9px;}
+  .vc .logo{font-size:21px;font-weight:900;letter-spacing:-1px;}
+  .vc .logo i{font-style:normal;color:var(--key);}
+  .vc .gic{display:flex;gap:10px;}
+  .vc .gic div{width:30px;height:30px;border-radius:50%;background:#F0F3FF;display:flex;align-items:center;justify-content:center;font-size:12px;color:#4B60C4;}
+  .vc .banner{margin:2px 16px 4px;height:80px;border-radius:18px;background:linear-gradient(110deg,#E7ECFF,#F4F0FF);display:flex;align-items:center;padding:0 18px;position:relative;}
+  .vc .banner .bt{font-size:13.5px;font-weight:800;line-height:1.4;color:#22307A;letter-spacing:-.2px;}
+  .vc .banner .bs{font-size:9.5px;color:#7C87BC;margin-top:3px;}
+  .vc .mycafe{position:sticky;top:44px;z-index:25;background:rgba(251,252,255,.96);backdrop-filter:blur(10px);padding:9px 0 9px 16px;border-bottom:1px solid #EDF0FA;}
+  .vc .mrow{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding-right:16px;}
+  .vc .mrow::-webkit-scrollbar{display:none;}
+  .vc .mc{flex-shrink:0;text-align:center;width:46px;}
+  .vc .mc .av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;margin:0 auto 4px;position:relative;box-shadow:0 0 0 2px #FBFCFF,0 0 0 3.5px #E3E7F5;}
+  .vc .mc .av.hot{box-shadow:0 0 0 2px #FBFCFF,0 0 0 3.5px var(--key);}
+  .vc .mc .nm{font-size:9px;color:var(--ink2);font-weight:600;white-space:nowrap;}
+  .vc .mc .pin3{position:absolute;top:-3px;left:-4px;font-size:9px;}
+  .vc .sect{padding:16px 16px 0;}
+  .vc .sh{display:flex;align-items:baseline;gap:7px;margin-bottom:10px;}
+  .vc .sh h3{font-size:15px;font-weight:800;letter-spacing:-.3px;}
+  .vc .sh .cap{font-size:9.5px;color:#8A93C0;font-weight:700;}
+  .vc .sh .more{margin-left:auto;font-size:10.5px;color:var(--sub);}
+  .vc .ticker{height:50px;overflow:hidden;position:relative;border-radius:13px;background:#F0F3FF;}
+  .vc .ticker ul{position:absolute;left:0;right:0;}
+  .vc .ticker li{list-style:none;height:25px;display:flex;align-items:center;gap:8px;padding:0 13px;font-size:11px;}
+  .vc .ticker .rk{font-weight:900;color:var(--key);font-size:10px;width:10px;}
+  .vc .ticker .tt{font-weight:600;color:var(--ink);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .vc .ticker .up{font-size:8px;color:var(--live);font-weight:800;}
+  .vc .deck{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;}
+  .vc .deck::-webkit-scrollbar{display:none;}
+  .vc .dc{flex-shrink:0;width:120px;border-radius:15px;overflow:hidden;position:relative;height:140px;display:flex;align-items:flex-end;}
+  .vc .dc .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(20,26,48,.72));}
+  .vc .dc .ago{position:absolute;left:7px;top:7px;font-size:7.5px;background:rgba(255,255,255,.24);backdrop-filter:blur(4px);color:#fff;border-radius:5px;padding:2px 6px;font-weight:700;}
+  .vc .dc .txt{position:relative;padding:9px 10px;color:#fff;}
+  .vc .dc .t{font-size:10.5px;font-weight:700;line-height:1.35;}
+  .vc .dc .c{font-size:8px;opacity:.75;margin-top:2px;}
+  .vc .segs{display:flex;gap:6px;margin-bottom:8px;}
+  .vc .seg{height:27px;border-radius:14px;padding:0 12px;display:flex;align-items:center;font-size:10.5px;color:#6B74A3;background:#F0F3FF;font-weight:600;}
+  .vc .seg.on{background:var(--key);color:#fff;font-weight:800;}
+  .vc .post{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #EEF1F9;}
+  .vc .post .pimg{width:60px;height:60px;border-radius:11px;flex-shrink:0;}
+  .vc .post .pb{flex:1;min-width:0;}
+  .vc .post .pc{font-size:9px;color:#8A93C0;font-weight:700;margin-bottom:3px;}
+  .vc .post .pt{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.42;letter-spacing:-.25px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .vc .post .pm{font-size:9.5px;color:var(--sub);margin-top:5px;display:flex;gap:9px;}
+  .vc .post .lv{color:var(--live);font-weight:700;}
+  .vc .tabbar{position:absolute;bottom:0;left:0;right:0;z-index:40;display:flex;background:rgba(251,252,255,.97);backdrop-filter:blur(12px);border-top:1px solid #EDF0FA;padding:9px 6px 13px;}
+  .vc .tb{flex:1;text-align:center;font-size:8px;color:#B4BAD1;font-weight:600;}
+  .vc .tb .d{width:20px;height:20px;border-radius:7px;background:#E7EBF8;margin:0 auto 3px;}
+  .vc .tb.on{color:var(--key);font-weight:800;} .vc .tb.on .d{background:var(--key);}
+
+  /* ============ D : Dual Home (자유 구조 1) ============ */
+  .vd .screen{background:#fff;}
+  .vd .gnb{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:11px 18px 8px;}
+  .vd .logo{font-size:21px;font-weight:900;letter-spacing:-1px;}
+  .vd .logo i{font-style:normal;color:var(--key);}
+  .vd .gic{display:flex;gap:14px;font-size:14px;color:#3a3d46;}
+  .vd .bigseg{position:sticky;top:43px;z-index:29;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);padding:6px 18px 10px;display:flex;gap:22px;border-bottom:1px solid #F1F2F5;}
+  .vd .bs1{font-size:19px;font-weight:900;letter-spacing:-.6px;color:#C6C9D2;cursor:pointer;position:relative;padding-bottom:2px;}
+  .vd .bs1.on{color:var(--ink);}
+  .vd .bs1.on::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;border-radius:2px;background:var(--key);}
+  .vd .bs1 .nb{position:absolute;top:0;right:-10px;width:7px;height:7px;border-radius:50%;background:var(--live);}
+  .vd .view{display:none;} .vd .view.on{display:block;}
+  .vd .sect{padding:16px 18px 0;}
+  .vd .sh{display:flex;align-items:baseline;gap:7px;margin-bottom:10px;}
+  .vd .sh h3{font-size:14.5px;font-weight:800;letter-spacing:-.3px;}
+  .vd .sh .cap{font-size:9.5px;color:var(--sub);font-weight:600;}
+  .vd .sh .more{margin-left:auto;font-size:10.5px;color:var(--sub);}
+  .vd .ticker{height:48px;overflow:hidden;position:relative;border-radius:13px;background:var(--faint);}
+  .vd .ticker ul{position:absolute;left:0;right:0;}
+  .vd .ticker li{list-style:none;height:24px;display:flex;align-items:center;gap:8px;padding:0 13px;font-size:11px;}
+  .vd .ticker .rk{font-weight:900;color:var(--key);font-size:10px;width:10px;}
+  .vd .ticker .tt{font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .vd .ticker .up{font-size:8px;color:var(--live);font-weight:800;}
+  .vd .post{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #F4F4F6;}
+  .vd .post .pimg{width:62px;height:62px;border-radius:11px;flex-shrink:0;}
+  .vd .post .pb{flex:1;min-width:0;}
+  .vd .post .pc{font-size:9.5px;color:var(--sub);font-weight:600;margin-bottom:3px;}
+  .vd .post .pt{font-size:13px;font-weight:700;line-height:1.42;letter-spacing:-.25px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+  .vd .post .pm{font-size:9.5px;color:var(--sub);margin-top:5px;display:flex;gap:9px;}
+  .vd .post .lv{color:var(--live);font-weight:700;}
+  .vd .pinrow{background:#FAFAFC;border-radius:14px;padding:4px 14px;margin-bottom:6px;}
+  .vd .pinit{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #EFEFF3;font-size:12px;font-weight:700;letter-spacing:-.2px;}
+  .vd .pinit:last-child{border-bottom:none;}
+  .vd .pinit .av{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0;}
+  .vd .pinit .sub3{font-size:9.5px;color:var(--sub);font-weight:600;}
+  .vd .pinit .cnt{margin-left:auto;font-size:9.5px;color:var(--key);font-weight:800;background:var(--key-soft,#F0F3FF);border-radius:9px;padding:2px 8px;}
+  .vd .tabbar{position:absolute;bottom:0;left:0;right:0;z-index:40;display:flex;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:.5px solid #E8E8EC;padding:8px 6px 13px;align-items:flex-end;}
+  .vd .tb{flex:1;text-align:center;font-size:8.5px;color:#B9BDC6;font-weight:600;}
+  .vd .tb .d{width:21px;height:21px;border-radius:8px;background:#E7E9EE;margin:0 auto 3px;}
+  .vd .tb.on{color:var(--ink);font-weight:800;} .vd .tb.on .d{background:var(--ink);}
+  .vd .fab{flex:0 0 62px;}
+  .vd .fab .fbtn{width:46px;height:46px;border-radius:50%;background:var(--key);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 6px 16px rgba(51,85,255,.36);transform:translateY(-8px);}
+
+  /* ============ E : Single Timeline (자유 구조 2) ============ */
+  .ve .screen{background:#F6F7FA;}
+  .ve .gnb{position:sticky;top:0;z-index:30;background:rgba(246,247,250,.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:11px 18px 9px;}
+  .ve .logo{font-size:21px;font-weight:900;letter-spacing:-1px;}
+  .ve .logo i{font-style:normal;color:var(--key);}
+  .ve .gic{display:flex;gap:12px;font-size:13px;color:#3a3d46;}
+  .ve .tl{padding:4px 14px 0;}
+  .ve .tcard{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 6px rgba(20,24,40,.045);}
+  .ve .tag2{display:inline-flex;align-items:center;gap:5px;font-size:9px;font-weight:800;border-radius:7px;padding:3px 8px;margin-bottom:8px;}
+  .ve .tag2.pop{background:#FFF0EF;color:#E5473D;}
+  .ve .tag2.trd{background:#F0F3FF;color:var(--key);}
+  .ve .tag2.sub{background:#EFFAF3;color:#0A7D4F;}
+  .ve .tag2.fresh{background:#FFF7E8;color:#B77A0C;}
+  .ve .tt2{font-size:13.5px;font-weight:800;line-height:1.45;letter-spacing:-.3px;}
+  .ve .tm{font-size:9.5px;color:var(--sub);margin-top:5px;display:flex;gap:9px;}
+  .ve .lv{color:var(--live);font-weight:700;}
+  .ve .timg{height:120px;border-radius:13px;margin-top:10px;}
+  .ve .trow2{display:flex;gap:8px;align-items:center;padding:7px 0;font-size:11.5px;border-bottom:1px solid #F4F4F6;}
+  .ve .trow2:last-child{border:none;}
+  .ve .trow2 .rk{font-weight:900;color:var(--key);font-size:10.5px;width:11px;}
+  .ve .trow2 .up{margin-left:auto;font-size:8.5px;color:var(--live);font-weight:800;}
+  .ve .mini{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;margin-top:4px;}
+  .ve .mini::-webkit-scrollbar{display:none;}
+  .ve .mini .mc2{flex-shrink:0;width:108px;}
+  .ve .mini .mim{height:64px;border-radius:11px;position:relative;}
+  .ve .mini .ago{position:absolute;left:6px;top:6px;font-size:7.5px;background:rgba(10,12,20,.55);color:#fff;border-radius:4px;padding:1px 5px;font-weight:700;}
+  .ve .mini .mt{font-size:10px;font-weight:700;margin-top:5px;line-height:1.35;height:27px;overflow:hidden;}
+  .ve .mini .mcf{font-size:8.5px;color:var(--sub);margin-top:2px;}
+  .ve .drawerbtn{position:absolute;right:16px;bottom:74px;z-index:45;display:flex;align-items:center;gap:7px;background:var(--ink);color:#fff;border-radius:24px;padding:11px 17px;font-size:12px;font-weight:800;box-shadow:0 8px 22px rgba(10,12,20,.3);cursor:pointer;letter-spacing:-.2px;}
+  .ve .drawerbtn .nd{width:7px;height:7px;border-radius:50%;background:var(--live);}
+  .ve .sheet{position:absolute;left:0;right:0;bottom:0;z-index:50;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(10,12,20,.22);transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.25,1);padding:10px 18px 22px;max-height:62%;overflow-y:auto;}
+  .ve .sheet.open{transform:translateY(0);}
+  .ve .grip{width:38px;height:4px;border-radius:2px;background:#E2E4EA;margin:2px auto 12px;}
+  .ve .sheet h4{font-size:13.5px;font-weight:800;margin-bottom:10px;letter-spacing:-.3px;}
+  .ve .pinit2{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #F4F4F6;font-size:12px;font-weight:700;}
+  .ve .pinit2 .av{width:30px;height:30px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;}
+  .ve .pinit2 .sub3{font-size:9.5px;color:var(--sub);font-weight:600;}
+  .ve .pinit2 .cnt{margin-left:auto;font-size:9.5px;color:var(--key);font-weight:800;}
+  .ve .cgrid{display:flex;gap:14px;flex-wrap:wrap;padding-top:10px;}
+  .ve .cg{width:52px;text-align:center;}
+  .ve .cg .av2{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;margin:0 auto 4px;}
+  .ve .cg .nm2{font-size:9px;color:var(--ink2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ve .tabbar{position:absolute;bottom:0;left:0;right:0;z-index:40;display:flex;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:.5px solid #E8E8EC;padding:8px 40px 13px;}
+  .ve .tb{flex:1;text-align:center;font-size:8.5px;color:#B9BDC6;font-weight:600;}
+  .ve .tb .d{width:21px;height:21px;border-radius:8px;background:#E7E9EE;margin:0 auto 3px;}
+  .ve .tb.on{color:var(--ink);font-weight:800;} .ve .tb.on .d{background:var(--ink);}
+
+  .cmp{max-width:1000px;margin:30px auto 0;background:#fff;border-radius:14px;padding:16px 20px;font-size:13px;}
+  .cmp table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px;}
+  .cmp th,.cmp td{border:1px solid #ececf0;padding:7px 10px;text-align:left;vertical-align:top;}
+  .cmp th{background:#f7f8fa;font-size:11px;color:#666;}
+
+  .row{justify-content:flex-start;}
+  .secttl{max-width:1320px;margin:34px auto 12px;font-size:16px;font-weight:800;letter-spacing:-.3px;}
+  .diag{max-width:1320px;} .cmp{max-width:1320px;margin-left:0;}
+
+  /* ===== 1920x1080 canvas overrides ===== */
+  html,body{padding:0;margin:0;background:#23252C;}
+  .canvas{width:1920px;height:1080px;margin:0 auto;background:linear-gradient(180deg,#EDEFF4,#E3E6ED);position:relative;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;}
+  .cv-head{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;border-bottom:1px solid #D8DBE4;}
+  .cv-head .t{font-size:21px;font-weight:900;letter-spacing:-.4px;color:#191A20;}
+  .cv-head .t i{font-style:normal;color:#3355FF;}
+  .cv-head .st{font-size:12.5px;color:#7A7E88;font-weight:600;}
+  .stage{display:flex;justify-content:space-evenly;align-items:flex-start;padding-top:34px;}
+  .stage .col{width:330px;flex:0 0 auto;}
+  .vlabel .vt{font-size:14px;}
+  .vlabel .vs{font-size:10.5px;min-height:32px;}
+  .cv-foot{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;justify-content:center;gap:34px;font-size:11.5px;color:#7A7E88;border-top:1px solid #D8DBE4;background:rgba(255,255,255,.5);}
+  .cv-foot b{color:#191A20;}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="cv-head">
+    <div class="t">daum cafe<i>.</i> 메인 개편 — 디자인 시안 보드</div>
+    <div class="st">확정 4섹션 구조 A·B·C &nbsp;|&nbsp; 자유 메뉴트리 D·E &nbsp;·&nbsp; 전 시안 스크롤/티커 동작 · D 토글 · E 서랍 버튼</div>
+  </div>
+  <div class="stage">
+<!-- ================== 시안 A ================== -->
+  <div class="col va">
+    <div class="vlabel"><div class="vt">시안 A — 에디토리얼 클린</div><div class="vs">화이트 + 타이포 위계 + 디바이더리스 · 토스/뉴스앱 감성, 텍스트 소비 최적</div></div>
+    <div class="phone"><div class="screen">
+      <div class="scroll">
+        <div class="status"><span>1:33</span><span>LTE 86%</span></div>
+        <div class="gnb"><div class="logo">cafe<i>.</i></div><div class="gicons"><div class="gi search"></div><div class="gi pen"></div><div class="gi bell"></div></div></div>
+
+        <div class="banner"><div><div class="bt">다음 커뮤니티 2기<br>공식 토픽 에디터 모집</div><div class="bs">4월 30일까지</div></div><span class="pg">1 / 3</span></div>
+
+        <div class="mycafe"><div class="mc-row">
+          <div class="mc"><div class="av" style="background:#23262E;"><span class="pin">📌</span>도</div><div class="nm">자유게시판</div></div>
+          <div class="mc"><div class="av" style="background:#5E7A3A;"><span class="pin">📌</span>엽</div><div class="nm">유쾌방</div></div>
+          <div class="mc"><div class="av" style="background:#2F4157;">도<span class="ndot"></span></div><div class="nm">도탁스</div></div>
+          <div class="mc"><div class="av" style="background:#6B7A46;">엽<span class="ndot"></span></div><div class="nm">엽혹진</div></div>
+          <div class="mc"><div class="av" style="background:#44506B;">클</div><div class="nm">클럽아우디</div></div>
+          <div class="mc"><div class="av" style="background:#3D6E8F;">짠</div><div class="nm">짠돌이</div></div>
+          <div class="mc"><div class="av brd2" style="background:#EDEFF4;color:#666;">오너<br>게시판</div><div class="nm">클럽아우디</div></div>
+          <div class="mc"><div class="av" style="background:#F2F3F6;color:#B0B4BD;font-size:20px;font-weight:400;">+</div><div class="nm">추가</div></div>
+        </div></div>
+
+        <div class="sect">
+          <div class="shead"><h3>카페 트렌드</h3><span class="cap">10분 단위</span><span class="more">전체 ›</span></div>
+          <div class="ticker"><ul class="tkA">
+            <li><span class="rk">1</span><span class="tt">리센느 컴백 무대 반응 모음</span><span class="up">▲2</span></li>
+            <li><span class="rk">2</span><span class="tt">하닉 실적 발표 총정리</span><span class="up" style="color:#B9BDC6;">—</span></li>
+            <li><span class="rk">3</span><span class="tt">이수지 신곡 챌린지</span><span class="up">NEW</span></li>
+            <li><span class="rk">4</span><span class="tt">반도체 미장 분위기</span><span class="up">▲1</span></li>
+            <li><span class="rk">5</span><span class="tt">연말 자동차 출고 대란</span><span class="up">NEW</span></li>
+          </ul></div>
+        </div>
+
+        <div class="sect">
+          <div class="shead"><h3>방금 올라온 글</h3><span class="cap">실시간</span><span class="more">새로고침 ↻</span></div>
+          <div class="deck">
+            <div class="dc"><div class="im" style="background:linear-gradient(140deg,#C9D4E8,#8FA3C4);"><span class="ago">방금 전</span></div><div class="t">미국 여행중 사진 몇장 올립니다</div><div class="c">클럽아우디</div></div>
+            <div class="dc"><div class="im" style="background:linear-gradient(140deg,#D9DEE8,#A9B4C8);"><span class="ago">1분 전</span></div><div class="t">오늘자 코스피 마감 요약</div><div class="c">도탁스</div></div>
+            <div class="dc"><div class="im" style="background:linear-gradient(140deg,#D4E2DC,#93B5A6);"><span class="ago">2분 전</span></div><div class="t">오늘 저녁 안주 투표 받습니다</div><div class="c">소주담</div></div>
+            <div class="dc"><div class="im" style="background:linear-gradient(140deg,#E4DCD2,#BCA98F);"><span class="ago">4분 전</span></div><div class="t">편의점 할인 조합 공유</div><div class="c">짠돌이</div></div>
+          </div>
+        </div>
+
+        <div class="sect" style="padding-bottom:0;">
+          <div class="shead"><h3>지금 인기글</h3><span class="cap">12분 전 집계</span></div>
+          <div class="segs"><span class="seg on">전체</span><span class="seg">내 또래</span><span class="seg">관심사</span><span class="seg">구독</span></div>
+          <div class="favband">
+            <div class="fb-t">★ 자주가는 카페 인기글</div>
+            <div class="frow">
+              <div class="fchip"><div class="fc">도탁스</div><div class="ft">분위기 안좋은 미장(반도체만)</div></div>
+              <div class="fchip"><div class="fc">엽혹진</div><div class="ft">퇴사한 회사에서 6개월 만에 연락이…</div></div>
+              <div class="fchip"><div class="fc">클럽아우디</div><div class="ft">곧 4년을 기다린 차가 출고됩니다</div></div>
+            </div>
+          </div>
+          <div class="post"><div class="pb"><div class="pc">도탁스 · 자유게시판</div><div class="pt">혹시 보험 잘 아시는 분 계신가요?</div><div class="pm"><span class="lv">27 달리는 중</span><span>조회 1,204</span></div></div><div class="pimg" style="background:linear-gradient(140deg,#DDE3EE,#ABB8CE);"></div></div>
+          <div class="post"><div class="pb"><div class="pc">엽기혹은진실 · 유쾌방</div><div class="pt">아버지 증명사진을 SNS에 공개한 것을 후회하고 있다는 연예인</div><div class="pm"><span>댓글 10</span><span>조회 892</span></div></div><div class="pimg" style="background:linear-gradient(140deg,#E5DFD6,#C0AE94);"></div></div>
+          <div class="post"><div class="pb"><div class="pc">짠돌이 · 절약팁</div><div class="pt">월 식비 20만원 챌린지 3개월 후기</div><div class="pm"><span class="lv">44 달리는 중</span><span>조회 2,031</span></div></div><div class="pimg" style="background:linear-gradient(140deg,#D6E3DE,#9CBCAD);"></div></div>
+          <div class="post" style="border-bottom:none;"><div class="pb"><div class="pc">영웅시대 · 응원게시판</div><div class="pt">12월 콘서트 티켓팅 성공 후기 모음</div><div class="pm"><span class="lv">52 달리는 중</span><span>조회 3,412</span></div></div><div class="pimg" style="background:linear-gradient(140deg,#D8DCEA,#9AA6CB);"></div></div>
+        </div>
+        <div style="height:78px;"></div>
+      </div>
+      <div class="tabbar">
+        <div class="tb on"><div class="dot2"></div>홈</div>
+        <div class="tb"><div class="dot2"></div>내카페</div>
+        <div class="tb"><div class="dot2"></div>탐색</div>
+        <div class="tb"><div class="dot2"></div>내소식</div>
+        <div class="tb"><div class="dot2"></div>마이</div>
+      </div>
+    </div></div>
+  </div>
+<!-- ================== 시안 B ================== -->
+  <div class="col vb">
+    <div class="vlabel"><div class="vt">시안 B — 비주얼 카드</div><div class="vs">그레이 캔버스 + 화이트 카드 + 이미지 이머시브 · 콘텐츠 이미지가 살아있을 때 강한 안</div></div>
+    <div class="phone"><div class="screen">
+      <div class="scroll">
+        <div class="status"><span>1:33</span><span>LTE 86%</span></div>
+        <div class="gnb"><div class="logo">cafe<i>.</i></div><div class="gicons"><div class="gi2">⌕</div><div class="gi2">＋</div></div></div>
+
+        <div class="banner"><div class="bt">새로워진 다음카페,<br>미리 만나보세요</div><div class="bs">리브랜딩 프리뷰 참여하기 · 1/3</div></div>
+
+        <div class="mycafe"><div class="mc-row">
+          <div class="mcc pin2"><span class="av" style="background:#3355FF;">도</span><span class="nm">자유게시판</span><span class="sub2">📌</span></div>
+          <div class="mcc"><span class="av" style="background:#2F4157;">도<span class="ndot"></span></span><span class="nm">도탁스</span></div>
+          <div class="mcc"><span class="av" style="background:#6B7A46;">엽<span class="ndot"></span></span><span class="nm">엽혹진</span></div>
+          <div class="mcc"><span class="av" style="background:#44506B;">클</span><span class="nm">클럽아우디</span><span class="sub2">오너게시판</span></div>
+          <div class="mcc"><span class="av" style="background:#3D6E8F;">짠</span><span class="nm">짠돌이</span></div>
+        </div></div>
+
+        <div class="card">
+          <div class="shead"><h3>카페 트렌드</h3><span class="cap">10분 단위</span><span class="more">전체 ›</span></div>
+          <div class="ticker"><ul class="tkB">
+            <li><span class="rk">1</span><span class="tt">리센느 컴백 무대 반응 모음</span><span class="up">▲2</span></li>
+            <li><span class="rk">2</span><span class="tt">하닉 실적 발표 총정리</span><span class="up" style="color:#B9BDC6;">—</span></li>
+            <li><span class="rk">3</span><span class="tt">이수지 신곡 챌린지</span><span class="up">NEW</span></li>
+            <li><span class="rk">4</span><span class="tt">반도체 미장 분위기</span><span class="up">▲1</span></li>
+            <li><span class="rk">5</span><span class="tt">연말 자동차 출고 대란</span><span class="up">NEW</span></li>
+          </ul></div>
+        </div>
+
+        <div class="card">
+          <div class="shead"><h3>방금 올라온 글</h3><span class="cap">실시간</span><span class="more">↻</span></div>
+          <div class="deck">
+            <div class="dc"><div class="grad" style="background:linear-gradient(150deg,#7E93B8,#3D4E6E);"></div><div class="shade"></div><span class="ago">방금 전</span><div class="txt"><div class="t">미국 여행중 사진 몇장 올립니다</div><div class="c">클럽아우디</div></div></div>
+            <div class="dc"><div class="grad" style="background:linear-gradient(150deg,#8E9AAE,#4A5468);"></div><div class="shade"></div><span class="ago">1분 전</span><div class="txt"><div class="t">오늘자 코스피 마감 요약</div><div class="c">도탁스</div></div></div>
+            <div class="dc"><div class="grad" style="background:linear-gradient(150deg,#88AC9C,#41604F);"></div><div class="shade"></div><span class="ago">2분 전</span><div class="txt"><div class="t">오늘 저녁 안주 투표 받습니다</div><div class="c">소주담</div></div></div>
+            <div class="dc"><div class="grad" style="background:linear-gradient(150deg,#B3A18A,#6E5C44);"></div><div class="shade"></div><span class="ago">4분 전</span><div class="txt"><div class="t">편의점 할인 조합 공유</div><div class="c">짠돌이</div></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="shead"><h3>지금 인기글</h3><span class="cap">12분 전 집계</span></div>
+          <div class="segs"><span class="seg on">전체</span><span class="seg">내 또래</span><span class="seg">관심사</span><span class="seg">구독</span></div>
+          <div class="bigpost"><div class="grad" style="position:absolute;inset:0;background:linear-gradient(150deg,#96A6C4,#3F4E6D);"></div><div class="shade"></div><div class="txt"><div class="bc">★ 자주가는 카페 · 도탁스</div><div class="bt2">분위기 안좋은 미장(반도체만)</div><div class="bm"><span class="lv">● 19 달리는 중</span><span>조회 1,842</span></div></div></div>
+          <div class="post2"><div class="pimg" style="background:linear-gradient(150deg,#DDE3EE,#ABB8CE);"></div><div class="pb"><div class="pc">도탁스 · 자유게시판</div><div class="pt">혹시 보험 잘 아시는 분 계신가요?</div><div class="pm"><span class="lv">27 달리는 중</span> · 조회 1,204</div></div></div>
+          <div class="post2"><div class="pimg" style="background:linear-gradient(150deg,#E5DFD6,#C0AE94);"></div><div class="pb"><div class="pc">엽기혹은진실 · 유쾌방</div><div class="pt">아버지 증명사진 공개를 후회한다는 연예인</div><div class="pm">댓글 10 · 조회 892</div></div></div>
+          <div class="post2"><div class="pimg" style="background:linear-gradient(150deg,#D6E3DE,#9CBCAD);"></div><div class="pb"><div class="pc">짠돌이 · 절약팁</div><div class="pt">월 식비 20만원 챌린지 3개월 후기</div><div class="pm"><span class="lv">44 달리는 중</span> · 조회 2,031</div></div></div>
+        </div>
+        <div style="height:86px;"></div>
+      </div>
+      <div class="tabbar">
+        <div class="tb on"><div class="dot2"></div>홈</div>
+        <div class="tb"><div class="dot2"></div>내카페</div>
+        <div class="tb"><div class="dot2"></div>탐색</div>
+        <div class="tb"><div class="dot2"></div>내소식</div>
+        <div class="tb"><div class="dot2"></div>마이</div>
+      </div>
+    </div></div>
+  </div>
+<!-- ========== C ========== -->
+  <div class="col vc">
+    <div class="vlabel"><div class="vt">시안 C — 톤온톤 라이트 (구조 유지)</div><div class="vs">화이트 기반 + 키컬러가 은은하게 배어있는 라이트 · A보다 브랜드 표정이 있는 안</div></div>
+    <div class="phone"><div class="screen">
+      <div class="scroll">
+        <div class="status"><span>1:33</span><span>LTE 86%</span></div>
+        <div class="gnb"><div class="logo">cafe<i>.</i></div><div class="gic"><div>⌕</div><div>＋</div><div>🔔</div></div></div>
+        <div class="banner"><div><div class="bt">다음 커뮤니티 2기<br>공식 토픽 에디터 모집</div><div class="bs">4월 30일까지 · 1/3</div></div></div>
+        <div class="mycafe"><div class="mrow">
+          <div class="mc"><div class="av hot" style="background:#2F4157;"><span class="pin3">📌</span>도</div><div class="nm">자유게시판</div></div>
+          <div class="mc"><div class="av hot" style="background:#6B7A46;">엽</div><div class="nm">유쾌방</div></div>
+          <div class="mc"><div class="av" style="background:#2F4157;">도</div><div class="nm">도탁스</div></div>
+          <div class="mc"><div class="av" style="background:#6B7A46;">엽</div><div class="nm">엽혹진</div></div>
+          <div class="mc"><div class="av" style="background:#44506B;">클</div><div class="nm">클럽아우디</div></div>
+          <div class="mc"><div class="av" style="background:#3D6E8F;">짠</div><div class="nm">짠돌이</div></div>
+          <div class="mc"><div class="av" style="background:#F0F3FF;color:#8A93C0;">＋</div><div class="nm">추가</div></div>
+        </div></div>
+        <div class="sect">
+          <div class="sh"><h3>카페 트렌드</h3><span class="cap">10분 단위</span><span class="more">전체 ›</span></div>
+          <div class="ticker"><ul class="tkC">
+            <li><span class="rk">1</span><span class="tt">리센느 컴백 무대 반응 모음</span><span class="up">▲2</span></li>
+            <li><span class="rk">2</span><span class="tt">하닉 실적 발표 총정리</span><span class="up" style="color:#4A4E58;">—</span></li>
+            <li><span class="rk">3</span><span class="tt">이수지 신곡 챌린지</span><span class="up">NEW</span></li>
+            <li><span class="rk">4</span><span class="tt">반도체 미장 분위기</span><span class="up">▲1</span></li>
+          </ul></div>
+        </div>
+        <div class="sect">
+          <div class="sh"><h3>방금 올라온 글</h3><span class="cap">실시간</span></div>
+          <div class="deck">
+            <div class="dc" style="background:linear-gradient(150deg,#8FA3C4,#51648C);"><div class="shade"></div><span class="ago">방금 전</span><div class="txt"><div class="t">미국 여행중 사진 몇장 올립니다</div><div class="c">클럽아우디</div></div></div>
+            <div class="dc" style="background:linear-gradient(150deg,#A2ACC0,#5E6880);"><div class="shade"></div><span class="ago">1분 전</span><div class="txt"><div class="t">오늘자 코스피 마감 요약</div><div class="c">도탁스</div></div></div>
+            <div class="dc" style="background:linear-gradient(150deg,#93B5A6,#547A69);"><div class="shade"></div><span class="ago">2분 전</span><div class="txt"><div class="t">오늘 저녁 안주 투표</div><div class="c">소주담</div></div></div>
+          </div>
+        </div>
+        <div class="sect" style="padding-bottom:0;">
+          <div class="sh"><h3>지금 인기글</h3><span class="cap">12분 전 집계</span></div>
+          <div class="segs"><span class="seg on">전체</span><span class="seg">내 또래</span><span class="seg">관심사</span><span class="seg">구독</span></div>
+          <div class="post"><div class="pimg" style="background:linear-gradient(150deg,#DDE3EE,#ABB8CE);"></div><div class="pb"><div class="pc">도탁스 · 자유게시판</div><div class="pt">혹시 보험 잘 아시는 분 계신가요?</div><div class="pm"><span class="lv">● 27 달리는 중</span><span>조회 1,204</span></div></div></div>
+          <div class="post"><div class="pimg" style="background:linear-gradient(150deg,#E5DFD6,#C0AE94);"></div><div class="pb"><div class="pc">엽기혹은진실 · 유쾌방</div><div class="pt">퇴사한 회사에서 6개월 만에 연락이 왔습니다</div><div class="pm"><span>댓글 24</span><span>조회 1,892</span></div></div></div>
+          <div class="post" style="border-bottom:none;"><div class="pimg" style="background:linear-gradient(150deg,#D6E3DE,#9CBCAD);"></div><div class="pb"><div class="pc">짠돌이 · 절약팁</div><div class="pt">월 식비 20만원 챌린지 3개월 후기</div><div class="pm"><span class="lv">● 44 달리는 중</span><span>조회 2,031</span></div></div></div>
+        </div>
+        <div style="height:76px;"></div>
+      </div>
+      <div class="tabbar"><div class="tb on"><div class="d"></div>홈</div><div class="tb"><div class="d"></div>내카페</div><div class="tb"><div class="d"></div>탐색</div><div class="tb"><div class="d"></div>내소식</div><div class="tb"><div class="d"></div>마이</div></div>
+    </div></div>
+    
+  </div>
+<!-- ========== D ========== -->
+  <div class="col vd">
+    <div class="vlabel"><div class="vt">시안 D — 듀얼 홈 (자유 구조 ①)</div><div class="vs">홈 안에서 "발견 ↔ 내카페" 대형 토글 · 소비 모드와 관계 모드를 한 피드에 섞지 않는 구조 · <b>토글을 눌러보세요</b></div></div>
+    <div class="phone"><div class="screen">
+      <div class="scroll">
+        <div class="status"><span>1:33</span><span>LTE 86%</span></div>
+        <div class="gnb"><div class="logo">cafe<i>.</i></div><div class="gic"><div>⌕</div><div>😀</div></div></div>
+        <div class="bigseg">
+          <span class="bs1 on" id="dTab1" onclick="dSwitch(1)">발견</span>
+          <span class="bs1" id="dTab2" onclick="dSwitch(2)">내카페<span class="nb"></span></span>
+        </div>
+        <!-- 발견 뷰 -->
+        <div class="view on" id="dView1">
+          <div class="sect" style="padding-top:12px;">
+            <div class="ticker"><ul class="tkD">
+              <li><span class="rk">1</span><span class="tt">리센느 컴백 무대 반응 모음</span><span class="up">▲2</span></li>
+              <li><span class="rk">2</span><span class="tt">하닉 실적 발표 총정리</span><span class="up" style="color:#C6C9D2;">—</span></li>
+              <li><span class="rk">3</span><span class="tt">이수지 신곡 챌린지</span><span class="up">NEW</span></li>
+              <li><span class="rk">4</span><span class="tt">반도체 미장 분위기</span><span class="up">▲1</span></li>
+            </ul></div>
+          </div>
+          <div class="sect" style="padding-top:12px;">
+            <div class="sh"><h3>지금 인기글</h3><span class="cap">12분 전 집계</span></div>
+            <div class="post"><div class="pimg" style="background:linear-gradient(140deg,#DDE3EE,#ABB8CE);"></div><div class="pb"><div class="pc">도탁스 · 자유게시판</div><div class="pt">혹시 보험 잘 아시는 분 계신가요?</div><div class="pm"><span class="lv">27 달리는 중</span><span>조회 1,204</span></div></div></div>
+            <div class="post"><div class="pimg" style="background:linear-gradient(140deg,#E5DFD6,#C0AE94);"></div><div class="pb"><div class="pc">엽기혹은진실 · 유쾌방</div><div class="pt">아버지 증명사진 공개를 후회한다는 연예인</div><div class="pm"><span>댓글 10</span><span>조회 892</span></div></div></div>
+            <div class="post"><div class="pimg" style="background:linear-gradient(140deg,#D6E3DE,#9CBCAD);"></div><div class="pb"><div class="pc">짠돌이 · 절약팁</div><div class="pt">월 식비 20만원 챌린지 3개월 후기</div><div class="pm"><span class="lv">44 달리는 중</span><span>조회 2,031</span></div></div></div>
+            <div class="post" style="border-bottom:none;"><div class="pimg" style="background:linear-gradient(140deg,#D8DCEA,#9AA6CB);"></div><div class="pb"><div class="pc">영웅시대 · 응원게시판</div><div class="pt">12월 콘서트 티켓팅 성공 후기 모음</div><div class="pm"><span class="lv">52 달리는 중</span><span>조회 3,412</span></div></div></div>
+          </div>
+        </div>
+        <!-- 내카페 뷰 -->
+        <div class="view" id="dView2">
+          <div class="sect" style="padding-top:12px;">
+            <div class="sh"><h3>고정핀</h3><span class="more">편집</span></div>
+            <div class="pinrow">
+              <div class="pinit"><span class="av" style="background:#2F4157;">도</span>도탁스 <span class="sub3">· 자유게시판</span><span class="cnt">새글 12</span></div>
+              <div class="pinit"><span class="av" style="background:#6B7A46;">엽</span>엽혹진 <span class="sub3">· 유쾌방</span><span class="cnt">새글 7</span></div>
+              <div class="pinit"><span class="av" style="background:#44506B;">클</span>클럽아우디 <span class="sub3">· 오너게시판</span><span class="cnt">새글 3</span></div>
+            </div>
+          </div>
+          <div class="sect">
+            <div class="sh"><h3>구독 새글</h3><span class="cap">방금 갱신</span></div>
+            <div class="post"><div class="pimg" style="background:linear-gradient(140deg,#DDE3EE,#ABB8CE);"></div><div class="pb"><div class="pc">도탁스 · 웃긴자료</div><div class="pt">분위기 안좋은 미장(반도체만)</div><div class="pm"><span class="lv">19 달리는 중</span><span>5분 전</span></div></div></div>
+            <div class="post"><div class="pimg" style="background:linear-gradient(140deg,#E0DBD2,#B5A488);"></div><div class="pb"><div class="pc">클럽아우디 · 출고후기</div><div class="pt">곧 4년을 기다린 차가 출고됩니다</div><div class="pm"><span class="lv">31 달리는 중</span><span>18분 전</span></div></div></div>
+            <div class="post" style="border-bottom:none;"><div class="pimg" style="background:linear-gradient(140deg,#D6E3DE,#9CBCAD);"></div><div class="pb"><div class="pc">짠돌이 · 가계부인증</div><div class="pt">11월 가계부 결산 인증합니다</div><div class="pm"><span>댓글 6</span><span>32분 전</span></div></div></div>
+          </div>
+        </div>
+        <div style="height:80px;"></div>
+      </div>
+      <div class="tabbar">
+        <div class="tb on"><div class="d"></div>홈</div>
+        <div class="tb"><div class="d"></div>내소식</div>
+        <div class="fab"><div class="fbtn">✎</div></div>
+        <div class="tb"><div class="d"></div>탐색</div>
+        <div class="tb"><div class="d"></div>마이</div>
+      </div>
+    </div></div>
+    
+  </div>
+<!-- ========== E ========== -->
+  <div class="col ve">
+    <div class="vlabel"><div class="vt">시안 E — 단일 타임라인 (자유 구조 ②)</div><div class="vs">섹션 없이 카드 타입이 섞인 하나의 피드 + "내 카페 서랍" 플로팅 · <b>우하단 버튼을 눌러보세요</b></div></div>
+    <div class="phone"><div class="screen">
+      <div class="scroll">
+        <div class="status"><span>1:33</span><span>LTE 86%</span></div>
+        <div class="gnb"><div class="logo">cafe<i>.</i></div><div class="gic"><div>⌕</div><div>🔔</div></div></div>
+        <div class="tl">
+          <div class="tcard"><span class="tag2 pop">🔥 지금 인기</span><div class="tt2">혹시 보험 잘 아시는 분 계신가요?</div><div class="tm">도탁스 · 자유게시판 · <span class="lv">27 달리는 중</span></div></div>
+          <div class="tcard"><span class="tag2 trd">📈 카페 트렌드</span>
+            <div class="trow2"><span class="rk">1</span>리센느 컴백 무대 반응<span class="up">▲2</span></div>
+            <div class="trow2"><span class="rk">2</span>하닉 실적 발표 총정리<span class="up" style="color:#C6C9D2;">—</span></div>
+            <div class="trow2"><span class="rk">3</span>이수지 신곡 챌린지<span class="up">NEW</span></div>
+          </div>
+          <div class="tcard"><span class="tag2 pop">🔥 지금 인기</span><div class="tt2">퇴사한 회사에서 6개월 만에 연락이 왔습니다</div><div class="timg" style="background:linear-gradient(140deg,#E5DFD6,#C0AE94);"></div><div class="tm">엽기혹은진실 · 유쾌방 · 댓글 24</div></div>
+          <div class="tcard"><span class="tag2 sub">✓ 구독 · 클럽아우디</span><div class="tt2">곧 4년을 기다린 차가 출고됩니다</div><div class="tm">출고후기 · <span class="lv">31 달리는 중</span> · 18분 전</div></div>
+          <div class="tcard"><span class="tag2 fresh">🌱 방금 올라온 글</span>
+            <div class="mini">
+              <div class="mc2"><div class="mim" style="background:linear-gradient(140deg,#C9D4E8,#8FA3C4);"><span class="ago">방금 전</span></div><div class="mt">미국 여행중 사진 몇장</div><div class="mcf">클럽아우디</div></div>
+              <div class="mc2"><div class="mim" style="background:linear-gradient(140deg,#D9DEE8,#A9B4C8);"><span class="ago">1분 전</span></div><div class="mt">오늘자 코스피 마감 요약</div><div class="mcf">도탁스</div></div>
+              <div class="mc2"><div class="mim" style="background:linear-gradient(140deg,#D4E2DC,#93B5A6);"><span class="ago">2분 전</span></div><div class="mt">저녁 안주 투표 받습니다</div><div class="mcf">소주담</div></div>
+            </div>
+          </div>
+          <div class="tcard"><span class="tag2 pop">🔥 지금 인기</span><div class="tt2">월 식비 20만원 챌린지 3개월 후기</div><div class="tm">짠돌이 · 절약팁 · <span class="lv">44 달리는 중</span></div></div>
+        </div>
+        <div style="height:80px;"></div>
+      </div>
+      <div class="drawerbtn" onclick="document.getElementById('eSheet').classList.toggle('open')"><span class="nd"></span>내 카페</div>
+      <div class="sheet" id="eSheet">
+        <div class="grip"></div>
+        <h4>고정핀</h4>
+        <div class="pinit2"><span class="av" style="background:#2F4157;">도</span>도탁스 <span class="sub3">· 자유게시판</span><span class="cnt">새글 12 ›</span></div>
+        <div class="pinit2"><span class="av" style="background:#6B7A46;">엽</span>엽혹진 <span class="sub3">· 유쾌방</span><span class="cnt">새글 7 ›</span></div>
+        <h4 style="margin-top:14px;">내 카페</h4>
+        <div class="cgrid">
+          <div class="cg"><div class="av2" style="background:#2F4157;">도</div><div class="nm2">도탁스</div></div>
+          <div class="cg"><div class="av2" style="background:#6B7A46;">엽</div><div class="nm2">엽혹진</div></div>
+          <div class="cg"><div class="av2" style="background:#44506B;">클</div><div class="nm2">클럽아우디</div></div>
+          <div class="cg"><div class="av2" style="background:#3D6E8F;">짠</div><div class="nm2">짠돌이</div></div>
+          <div class="cg"><div class="av2" style="background:#7A5C8F;">영</div><div class="nm2">영웅시대</div></div>
+          <div class="cg"><div class="av2" style="background:#EDEFF4;color:#B0B4BD;">＋</div><div class="nm2">추가</div></div>
+        </div>
+      </div>
+      <div class="tabbar"><div class="tb on"><div class="d"></div>홈</div><div class="tb"><div class="d"></div>내소식</div><div class="tb"><div class="d"></div>마이</div></div>
+    </div></div>
+    
+  </div>
+  </div>
+  <div class="cv-foot">
+    <span><b>A 에디토리얼</b> 텍스트 가독 · 최저 난도</span>
+    <span><b>B 비주얼 카드</b> 이미지 몰입</span>
+    <span><b>C 톤온톤 라이트</b> BI 컬러 체감</span>
+    <span><b>D 듀얼 홈</b> 발견↔내카페 토글 · 구조 개선 1순위</span>
+    <span><b>E 단일 타임라인</b> 통합 피드 + 서랍 · 인지부하 최소</span>
+  </div>
+</div>
+<script>
+function roll(sel,rows){
+  const ul=document.querySelector(sel);
+  if(!ul) return;
+  ul.innerHTML=ul.innerHTML+ul.innerHTML;
+  const items=ul.querySelectorAll("li").length/2;
+  let y=0,h=rows;
+  setInterval(()=>{ y+=h;
+    if(y>items*h){ ul.style.transition="none"; ul.style.transform="translateY(0)"; void ul.offsetHeight; y=h; }
+    ul.style.transition="transform .5s ease"; ul.style.transform=`translateY(-${y}px)`;
+  },2200);
+}
+roll(".tkA",26); roll(".tkB",25); roll(".tkC",25); roll(".tkD",24);
+function dSwitch(n){
+  document.getElementById("dTab1").classList.toggle("on",n===1);
+  document.getElementById("dTab2").classList.toggle("on",n===2);
+  document.getElementById("dView1").classList.toggle("on",n===1);
+  document.getElementById("dView2").classList.toggle("on",n===2);
+}
+</script>
+</body>
+</html>
